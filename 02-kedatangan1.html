@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8fd3e8">
+<title>Damping Mission · Misi Membagi Kue dengan Adil</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1d4d3b;--leaf:#5fb36a;--orange:#f2802e;--od:#b95b17;--paper:#fffaf0;--line:#ead9b3;--ink:#2a2118;--soft:#6a5b49;--fd:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--fb:'Nunito','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;font:700 1.05rem/1.55 var(--fb);color:var(--ink);background:linear-gradient(180deg,#8fd3e8,#c9ecf4 45%,#fff1cf) fixed;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:620px;margin:0 auto 12px}
+.brand,.dots{background:rgba(255,250,240,.92);border-radius:999px;padding:6px 14px;font:800 .85rem var(--fd);letter-spacing:.06em;color:var(--forest)}
+.dots{display:flex;gap:5px;padding:9px 12px}.dots i{width:9px;height:9px;border-radius:50%;background:#e4d6b6;transition:.4s}.dots i.on{width:24px;background:var(--orange)}.dots i.done{background:var(--leaf)}
+main{max-width:620px;margin:0 auto}
+.card{background:var(--paper);border-radius:28px;padding:24px 20px;box-shadow:0 24px 40px -24px rgba(29,77,59,.6),0 0 0 4px rgba(255,255,255,.65)}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+h2{font:800 clamp(1.5rem,6vw,2rem)/1.1 var(--fd);color:var(--forest);margin:6px 0 8px;outline:0}
+p{margin:0 0 10px}
+.tag{display:inline-block;background:var(--forest);color:#fff6e1;font:700 .75rem var(--fd);letter-spacing:.14em;padding:3px 12px;border-radius:99px}
+.btn{min-height:54px;padding:10px 26px;border:0;border-radius:99px;font:800 1.2rem var(--fd);color:#3b1d05;background:linear-gradient(#ffd458,#ffb52e);box-shadow:0 5px 0 var(--od);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--od)}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;font:700 .92rem var(--fb);cursor:pointer;padding:8px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px}
+.av{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 12px -8px #000;font-size:2rem}
+.cake{width:100%;height:auto;display:block;margin:6px 0}
+@keyframes slide{from{transform:none}to{transform:translateX(var(--g))}}
+input[type=range]{width:100%;accent-color:var(--orange);height:34px}
+.lbl{font:700 .95rem var(--fd);color:var(--forest);display:block;margin-top:6px}
+.fb{min-height:1.5em;margin-top:10px;font-weight:800}.fb.ok,.fb.no,.fb.q{padding:10px 14px;border-radius:16px}.fb p:last-child{margin:0}
+.ok{background:#e3f4e0;color:var(--forest)}.no{background:#ffe9e5;color:#a02d22}.q{background:#fff1cf;color:#7a4a1d}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{padding:12px 16px;text-align:left;border:3px solid var(--line);border-radius:18px;background:#fff;font:800 1.05rem var(--fb);cursor:pointer;color:var(--ink)}
+.opt:disabled{opacity:.5;cursor:default}.opt.right{border-color:var(--leaf);background:#e3f4e0;opacity:1}
+.frac{display:inline-grid;text-align:center;font:800 2.6rem/1 var(--fd);color:var(--od);vertical-align:middle}
+.frac b{border-bottom:5px solid var(--od);padding:0 10px 2px}.frac i{font-style:normal;padding-top:2px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center;font-size:.8rem;line-height:1.3}
+.flow .frac{font-size:1.6rem}.flow .frac b{border-bottom-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#e3f4e0;color:var(--forest);padding:5px 12px;border-radius:99px;font-weight:800;font-size:.88rem}.chip.w{background:#fff1cf;color:var(--od)}
+.prev{width:100%;max-height:300px;object-fit:contain;border-radius:16px;background:#fff;margin:8px 0}
+.beat{animation:pop .5s both}.center{text-align:center}.big{font-size:1.2rem}
+.pts{font:800 3rem/1 var(--fd);color:var(--od)}
+ul.l{padding-left:20px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="top"><span class="brand">DAMPING MISSION</span><div class="dots" id="dots" role="img" aria-label="Langkah 1 dari 7"></div></div>
+<main id="app" aria-live="polite"></main>
+<noscript><p>Halaman ini membutuhkan JavaScript agar petualangannya bisa berjalan.</p></noscript>
+<script>
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)};
+var KEY='dampingMission:piknik-pecahan:v1',KK='dampingMission:piknik-pecahan:kue:v1',OB='dampingMission:piknik-pecahan:outbox:v1';
+var mem={},st=(function(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){return{getItem:function(k){return mem[k]||null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]}}}})();
+function jget(k,d){try{var r=st.getItem(k);return r?JSON.parse(r):d}catch(e){return d}}
+function jset(k,v){try{st.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* Identitas dari HTML 01 (peserta yang sudah terdaftar) */
+var R=jget(KEY,null),P=R&&R.participant,hasP=!!P;
+if(!P)P={nickname:'Petualang',code:'TANPA-KODE',avatarId:'penjelajah'};
+var AV={penjelajah:['#d9f0c9','🧭'],cermat:['#cdeee9','🔍'],gesit:['#ffe2b8','⚡'],ceria:['#ffd6d1','😄'],pintar:['#e5dcf7','💡'],berani:['#fff0b3','🦁']};
+function av(){var a=AV[P.avatarId]||AV.penjelajah;return'<span class="av" style="background:'+a[0]+'">'+a[1]+'</span>'}
+
+/* Catatan belajar */
+var S;
+function box(){return{tries:0,first:null,hints:0,err:[]}}
+function reset(){S={t0:Date.now(),pts:0,c1:box(),c2:box(),q:{},prac:{parts:null,photo:false,how:null,sent:false,sentAt:null}};PHOTO=null}
+var PHOTO=null,PURL='';
+function rec(b,ok,tag){b.tries++;if(b.first===null)b.first=ok;if(!ok&&tag)b.err.push(tag)}
+function award(b){S.pts+=Math.max(5,10+(b.first?5:0)-b.hints*2)}
+
+/* Tampilan */
+function setDots(s){var d=$('#dots');if(!d.children.length)d.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i>';
+ for(var i=0;i<7;i++)d.children[i].className=i<s?'done':(i===s?'on':'');d.setAttribute('aria-label','Langkah '+(s+1)+' dari 7')}
+function show(h,step){setDots(step);$('#app').innerHTML='<section class="card pop">'+h+'</section>';window.scrollTo(0,0);var f=$('#app h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+function fb(c,h){var e=$('#fb');e.className='fb '+c;e.innerHTML=h}
+function frac(a,b){return'<span class="frac"><b>'+a+'</b><i>'+b+'</i></span>'}
+var PPL=['🧒','👧','👦','🧑'];
+function cake(cuts,o){o=o||{};var xs=[0].concat(cuts,[100]),n=xs.length-1,i,h='<svg class="cake" viewBox="0 0 300 190" role="img" aria-label="Kue dibagi menjadi '+n+' bagian"><ellipse cx="150" cy="142" rx="140" ry="10" fill="#1d4d3b" opacity=".12"/>';
+ for(i=0;i<n;i++){var x=10+2.8*xs[i],w=2.8*(xs[i+1]-xs[i]),on=o.hl==null||o.hl===i,g=(o.gap||0)*(i-(n-1)/2);
+  h+='<g style="--g:'+g+'px;animation:slide .6s both"><rect x="'+x+'" y="40" width="'+w+'" height="90" rx="6" fill="'+(on?(i%2?'#f9d08f':'#f4b46a'):'#efe6d3')+'" stroke="#b95b17" stroke-width="2"/><rect x="'+x+'" y="40" width="'+w+'" height="24" rx="6" fill="'+(on?'#fff0d6':'#f8f3e8')+'"/>';
+  if(on)h+='<circle cx="'+(x+w/2)+'" cy="38" r="7" fill="#ee5b4f"/>';
+  if(!o.mini)h+='<text x="'+(x+w/2)+'" y="170" font-size="'+(n>3?24:28)+'" text-anchor="middle">'+PPL[i%4]+'</text>';
+  h+='</g>'}
+ if(!o.mini&&!o.gap)for(i=0;i<cuts.length;i++)h+='<path d="M'+(10+2.8*cuts[i]-7)+' 14h14l-7 14z" fill="#f2802e"/>';
+ (o.ghost||[]).forEach(function(p){var gx=10+2.8*p;h+='<line x1="'+gx+'" y1="30" x2="'+gx+'" y2="135" stroke="#2a9d8f" stroke-width="3" stroke-dasharray="5 4"/>'});
+ return h+'</svg>'}
+
+/* 0. Pembukaan cerita (berkembang lewat ketukan) */
+var BEATS=['Halo, NAMA!','Hari ini kamu mendapat sebuah tantangan.','Kamu diminta membantu membagikan kue untuk beberapa teman.','Tapi, ada masalah. Kue yang tersedia terbatas.','Bisakah kamu menjadi ahli pembagi kue yang adil?'],bi=0;
+function nm(){var v=$('#nm');if(v&&v.value.trim())P.nickname=v.value.trim().slice(0,16)}
+function intro(){var h='<div class="center">'+av()+'<p style="margin:4px 0 0">'+esc(P.nickname)+'</p><div style="font-size:3rem">🧁</div></div>';
+ if(!hasP)h+='<p class="chip w">Data pendaftaranmu belum terbaca. Tulis nama panggilanmu dulu, ya.</p><input id="nm" maxlength="16" placeholder="Nama panggilanmu" value="'+(P.nickname==='Petualang'?'':esc(P.nickname))+'" style="width:100%;padding:12px 16px;font:800 1.1rem var(--fb);border:3px solid var(--line);border-radius:18px;margin-bottom:10px">';
+ for(var i=0;i<=bi;i++)h+='<p class="big'+(i===bi?' beat':'')+'">'+esc(BEATS[i].replace('NAMA',P.nickname))+'</p>';
+ h+='<div class="act">'+(bi<BEATS.length-1?'<button class="btn" data-a="beat">Lanjut ›</button>':'<button class="btn" data-a="c1">Aku Siap!</button>')+'</div>';
+ show('<span class="tag">TAHAP 02 · PETUALANGAN</span><h2>Misi Membagi Kue</h2>'+h,0)}
+
+/* 1. Satu kue untuk dua orang */
+var V1=30;
+function c1(){V1=30;show('<span class="tag">TANTANGAN 1</span><h2>Satu kue untuk dua orang</h2><p>Satu kue ini akan dibagikan kepada dua orang. Bagaimana caranya agar keduanya mendapatkan bagian yang sama?</p><div id="cv">'+cake([V1])+'</div><label class="lbl" for="sl">Geser pisau untuk memotong kue</label><input id="sl" type="range" min="10" max="90" value="30"><div id="fb" class="fb"></div><div class="act"><button class="btn" data-a="c1go">Potong dan bagikan!</button><button class="link" id="hb" data-a="c1hint" hidden>Minta petunjuk</button></div>',1);
+ $('#sl').oninput=function(){V1=+this.value;$('#cv').innerHTML=cake([V1],{ghost:S.c1.hints?[50]:null});fb('','')}}
+function c1go(){if(Math.abs(V1-50)<=2){rec(S.c1,true);award(S.c1);return concept(1)}
+ rec(S.c1,false,'potongan_tidak_sama');
+ fb('q','<p>Apakah menurutmu kedua orang ini mendapatkan bagian yang sama?</p><div class="opts"><button class="opt" data-a="c1q" data-v="ya">Ya, sama</button><button class="opt" data-a="c1q" data-v="tidak">Tidak, tidak sama</button></div>');
+ if(S.c1.tries>=2)$('#hb').hidden=false}
+function c1q(v){if(v==='ya')S.c1.err.push('mengira_sama');
+ fb(v==='ya'?'no':'ok','<p>'+(v==='ya'?'Coba bandingkan lagi. ':'Betul! ')+'Bagian '+(V1<50?'kiri':'kanan')+' lebih kecil. Geser pisau sampai kedua bagian sama besar, lalu potong lagi.</p>')}
+function c1hint(){S.c1.hints++;$('#cv').innerHTML=cake([V1],{ghost:[50]});fb('q','<p>Petunjuk: garis hijau putus-putus menunjukkan titik tengah kue.</p>')}
+
+function concept(k){var q=k===2,n=q?4:2,c=q?[25,50,75]:[50];
+ show('<span class="tag">KAMU MENEMUKANNYA!</span><h2>'+(q?'Seperempat':'Setengah')+'</h2>'+cake(c,{gap:10})+'<p class="big">'+(q?'Satu kue dibagi menjadi empat bagian sama besar. Setiap bagian disebut seperempat atau satu per empat.':'Satu kue dibagi menjadi dua bagian sama besar. Setiap bagian disebut setengah atau satu per dua.')+'</p><div class="flow"><div>'+cake([],{mini:1})+'1 kue utuh</div><b>→</b><div>'+cake(c,{mini:1})+n+' bagian sama besar</div><b>→</b><div>'+cake(c,{mini:1,hl:0})+'1 dari '+n+' bagian<br>'+frac(1,n)+'</div></div><div class="act"><button class="btn" data-a="'+(q?'c3':'c2')+'">Lanjut ›</button></div>',k)}
+
+/* 2. Satu kue untuk empat orang */
+var C2=[20,45,85];
+function c2(){C2=[20,45,85];show('<span class="tag">TANTANGAN 2</span><h2>Satu kue untuk empat orang</h2><p>Wah, ternyata teman yang ingin mendapatkan kue bertambah! Kali ini ada empat orang. Bagaimana kamu membagi satu kue agar semuanya mendapatkan bagian yang sama?</p><div id="cv">'+cake(C2)+'</div>'+[0,1,2].map(function(i){return'<label class="lbl" for="s'+i+'">Pisau '+(i+1)+'</label><input id="s'+i+'" type="range" min="5" max="95" value="'+C2[i]+'" data-i="'+i+'">'}).join('')+'<div id="fb" class="fb"></div><div class="act"><button class="btn" data-a="c2go">Potong dan bagikan!</button><button class="link" id="hb" data-a="c2hint" hidden>Minta petunjuk</button></div>',2);
+ Array.prototype.forEach.call(document.querySelectorAll('input[data-i]'),function(r){r.oninput=function(){var i=+r.dataset.i,v=+r.value;v=Math.max(v,(i?C2[i-1]:0)+5);v=Math.min(v,(i<2?C2[i+1]:100)-5);C2[i]=v;r.value=v;draw2()}})}
+function draw2(){$('#cv').innerHTML=cake(C2,{ghost:S.c2.hints?[25,50,75]:null});fb('','')}
+function c2go(){var xs=[0].concat(C2,[100]),w=[0,1,2,3].map(function(i){return xs[i+1]-xs[i]});
+ if(w.every(function(x){return Math.abs(x-25)<=3})){rec(S.c2,true);award(S.c2);return qc(0)}
+ rec(S.c2,false,'jumlah_sama_ukuran_beda');
+ fb('no','<p>Belum adil. Bagian ke-'+(w.indexOf(Math.max.apply(null,w))+1)+' paling besar dan bagian ke-'+(w.indexOf(Math.min.apply(null,w))+1)+' paling kecil. Setiap orang harus mendapat bagian sama besar. Geser pisaunya lagi!</p>');
+ if(S.c2.tries>=2)$('#hb').hidden=false}
+function c2hint(){S.c2.hints++;draw2();fb('q','<p>Petunjuk: garis hijau putus-putus menandai tempat pisau yang membuat empat bagian sama besar.</p>')}
+
+/* Pertanyaan bergantian (dipakai tantangan 2 dan 3) */
+var Q;
+function ask(o){Q=o;Q.dead={};if(!S.q[o.k])S.q[o.k]=box();Q.b=S.q[o.k];
+ show('<span class="tag">'+o.tag+'</span><h2>'+o.title+'</h2>'+o.svg+'<p class="big">'+o.q+'</p><div class="opts">'+o.o.map(function(t,i){return'<button class="opt" data-a="qa" data-v="'+i+'">'+t+'</button>'}).join('')+'</div><div id="fb" class="fb"></div><div class="act"><button class="btn" id="nx" data-a="qn" hidden>Lanjut ›</button></div>',o.step)}
+function qa(i){i=+i;var ok=i===Q.a,bs=document.querySelectorAll('.opt');
+ rec(Q.b,ok,typeof Q.e==='function'?Q.e(i):Q.e);
+ if(ok){award(Q.b);Array.prototype.forEach.call(bs,function(b,j){b.disabled=true;if(j===i)b.classList.add('right')});fb('ok','<p>Tepat! '+Q.why+'</p>');$('#nx').hidden=false}
+ else{bs[i].disabled=true;fb('no','<p>Belum tepat. '+Q.h+' Coba lagi!</p>')}}
+var QS=[{k:'q1',q:'Ada berapa bagian seluruhnya?',o:['2 bagian','4 bagian','5 bagian'],a:1,why:'Ada 4 bagian, satu bagian untuk setiap orang.',h:'Hitung lagi potongan kue pada gambar.',e:'salah_hitung_bagian'},
+{k:'q2',q:'Apakah semua bagian sama besar?',o:['Ya, semuanya sama besar','Tidak, ada yang lebih besar'],a:0,why:'Ya. Karena semua bagian sama besar, pembagiannya adil.',h:'Bandingkan lebar setiap bagian pada gambar.',e:'ragu_sama_besar'},
+{k:'q3',q:'Berapa bagian yang diterima setiap orang?',o:['1 dari 4 bagian','2 dari 4 bagian','4 dari 1 bagian'],a:0,why:'Setiap orang menerima 1 dari 4 bagian sama besar. Itu seperempat, ditulis 1/4.',h:'Setiap orang hanya mendapat satu potong dari seluruh kue.',e:'salah_makna_bagian'}];
+function qc(i){if(i>=QS.length)return concept(2);var o=QS[i];
+ ask({k:o.k,tag:'PERIKSA HASILMU',title:'Ayo periksa!',svg:cake([25,50,75]),q:o.q,o:o.o,a:o.a,why:o.why,h:o.h,e:o.e,step:2,next:function(){qc(i+1)}})}
+
+/* 3. Apakah sudah adil? */
+var FI=[{c:[25,50,75],f:1,why:'Semua potongan sama besar, jadi setiap orang mendapat 1/4 kue. Adil!',h:'Bandingkan ukuran setiap potongan. Adakah yang lebih besar?'},
+{c:[20,70],f:0,why:'Tidak adil. Ada 3 potongan, tetapi potongan tengah jauh lebih besar daripada yang lain.',h:'Lihat ukuran ketiga potongan. Apakah sama besar?'},
+{c:[15,30,50],f:0,why:'Jumlah potongannya memang 4, tetapi ukurannya tidak sama. Adil artinya sama besar, bukan sama banyak potongan.',h:'Jangan hanya menghitung potongan. Lihat juga ukurannya.'},
+{c:[50],f:1,why:'Dua bagian sama besar, masing-masing 1/2 kue. Adil!',h:'Bandingkan kedua bagian. Apakah ada yang lebih besar?'}];
+function c3(i){i=+i||0;if(i>=FI.length)return pq(0);var f=FI[i];
+ ask({k:'f'+i,tag:'TANTANGAN 3 · '+(i+1)+'/'+FI.length,title:'Apakah sudah adil?',svg:cake(f.c),q:'Apakah pembagian kue ini adil untuk semua orang?',o:['Adil','Tidak adil'],a:f.f?0:1,why:f.why,h:f.h,e:function(){return f.f?'ragu_potongan_sama':(f.c.length===3?'hitung_potongan_bukan_ukuran':'tidak_melihat_ukuran')},step:3,next:function(){c3(i+1)}})}
+
+
+/* 4. Soal pecahan ala sekolah + praktik kue asli + kirim foto */
+var WA='6285715766675',WAV='+62 857-1576-6675';
+var PQ=[{k:'p1',q:'Sebuah kue dipotong menjadi 2 bagian sama besar. Satu bagian ditulis dengan pecahan...',o:['1/2','2/1','1/3'],a:0,why:'1 dari 2 bagian sama besar ditulis 1/2.',h:'Angka di bawah menunjukkan jumlah seluruh bagian yang sama besar.',e:'salah_simbol_pecahan'},
+{k:'p2',q:'Sebuah kue dibagi menjadi 4 bagian sama besar. Kamu makan 1 bagian. Pecahan yang kamu makan adalah...',o:['1/2','1/4','4/1'],a:1,why:'Kamu makan 1 dari 4 bagian sama besar, yaitu 1/4.',h:'Ada berapa bagian seluruhnya? Angka itu ditulis di bawah.',e:'salah_simbol_pecahan'},
+{k:'p3',q:'Dua kue yang sama besar dipotong. Mana yang lebih besar, 1/2 kue atau 1/4 kue?',o:['1/2 kue','1/4 kue','Sama besar'],a:0,why:'Kue dibagi 2 menghasilkan bagian lebih besar daripada dibagi 4. Makin banyak potongan, makin kecil tiap bagian.',h:'Ingat gambar tadi: setengah kue lebih besar daripada seperempat kue.',e:'membandingkan_pecahan'}];
+function pq(i){if(i>=PQ.length)return prep();var o=PQ[i];
+ ask({k:o.k,tag:'SOAL PECAHAN '+(i+1)+'/'+PQ.length,title:'Seperti di sekolah',svg:'',q:o.q,o:o.o,a:o.a,why:o.why,h:o.h,e:o.e,step:4,next:function(){pq(i+1)}})}
+function prep(){show('<span class="tag">PRAKTIK KUE ASLI</span><h2>Saatnya memotong kue sungguhan!</h2><p class="chip w">Minta orang tua atau wali mendampingimu, terutama saat memakai pisau.</p><ul class="l"><li>Siapkan satu kue kecil (bolu atau roti juga boleh), pisau yang aman, dan alas.</li><li>Potong kue menjadi <b>2 bagian sama besar</b>.</li><li>Potong tiap bagian lagi menjadi 2. Sekarang ada <b>4 bagian sama besar</b>.</li><li>Susun potongannya, lalu foto hasilnya.</li></ul><p>Foto cukup memperlihatkan kuenya saja.</p><div class="act"><button class="btn" data-a="pform">Kuenya Sudah Terpotong</button><button class="link" data-a="p4">Lewati praktik</button></div>',4)}
+function pform(){show('<span class="tag">PRAKTIK KUE ASLI</span><h2>Hasil potonganmu</h2><p class="big">Kue yang kamu potong terbagi menjadi berapa bagian sama besar?</p><div class="opts"><button class="opt" data-a="pp" data-v="2">2 bagian, tiap bagian 1/2</button><button class="opt" data-a="pp" data-v="4">4 bagian, tiap bagian 1/4</button><button class="opt" data-a="pp" data-v="0">Aku memotongnya dengan cara lain</button></div>',4)}
+function pp(v){S.prac.parts=+v;pfoto()}
+function pfoto(){show('<span class="tag">FOTO HASIL</span><h2>Foto kuemu</h2><p>Ambil foto potongan kue yang sudah tersusun.</p><div id="pv">'+(PURL?'<img class="prev" src="'+PURL+'" alt="Foto kue">':'')+'</div><div class="act"><label class="btn" for="ph">📷 '+(PURL?'Ganti foto':'Ambil foto')+'</label><input id="ph" type="file" accept="image/*" capture="environment" hidden><button class="btn" id="pn" data-a="p4"'+(PHOTO?'':' hidden')+'>Lanjut ›</button><button class="link" data-a="p4">Lewati foto</button></div>',4);
+ $('#ph').onchange=function(){var f=this.files&&this.files[0];if(!f)return;shrink(f,function(file){PHOTO=file;S.prac.photo=true;if(PURL)URL.revokeObjectURL(PURL);PURL=URL.createObjectURL(file);pfoto()})}}
+function shrink(f,cb){var im=new Image(),u=URL.createObjectURL(f);
+ im.onload=function(){var s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(function(b){cb(b?new File([b],'kue-'+P.code+'.jpg',{type:'image/jpeg'}):f)},'image/jpeg',.82)};
+ im.onerror=function(){URL.revokeObjectURL(u);cb(f)};im.src=u}
+function pmsg(){var r=RES,pr=r.practice||{},n=pr.parts,e=[];r.conceptErrors.forEach(function(x){if(EL[x]&&e.indexOf(EL[x])<0)e.push(EL[x])});var m=Math.floor(r.seconds/60);
+ return['Halo, ini hasil Misi Membagi Kue dari '+r.nickname+(hasP?' (kode '+r.participantCode+')':'')+'.','Poin: '+r.points,'Benar di percobaan pertama: '+r.firstTryCorrect+' dari '+r.items,'Salah / mencoba lagi: '+(r.totalTries-r.items)+' kali','Petunjuk dipakai: '+r.hintsUsed,'Waktu: '+(m?m+' menit ':'')+(r.seconds%60)+' detik','Pemahaman: '+LV[r.understanding][0],e.length?'Perlu dilatih: '+e.join(', '):'','Praktik kue: '+(n?'dibagi '+n+' bagian sama besar (1/'+n+')':'cara lain / belum diisi'),PHOTO?'Foto praktik terlampir.':'Foto praktik: tidak ada.'].filter(Boolean).join('\n')}
+function pcf(h){RES.practice.how=h;$('#cf').hidden=false;$('#cf').scrollIntoView({block:'nearest'})}
+function psh(){var t=pmsg();
+ if(PHOTO&&navigator.canShare&&navigator.canShare({files:[PHOTO]})){navigator.share({files:[PHOTO],text:t}).then(function(){pcf('share')},function(e){if(e&&e.name!=='AbortError')pwa()})}else pwa()}
+function pwa(){if(PHOTO){var a=document.createElement('a');a.href=PURL;a.download=PHOTO.name;document.body.appendChild(a);a.click();a.remove()}
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(pmsg()),'_blank','noopener');
+ pcf('wa_manual');if(PHOTO)fb2('Foto sudah tersimpan di HP. Di WhatsApp, tekan ikon + atau klip, pilih foto kue itu, lalu kirim.')}
+function fb2(m){var e=document.createElement('p');e.className='chip w';e.textContent=m;$('#cf').insertBefore(e,$('#cf').firstChild)}
+function psent(){var now=new Date().toISOString();RES.practice.sent=true;RES.practice.sentAt=now;jset(KK,RES);var q=jget(OB,[]);q.push({type:'result.sent_confirmed',at:now,missionId:RES.missionId,payload:{stageId:'02-kedatangan',participantCode:RES.participantCode,via:RES.practice.how}});jset(OB,q);result(RES)}
+
+/* 5. Pengenalan proyek akhir */
+function p4(){show('<span class="tag">PROYEK AKHIR</span><h2>Desainer Pembagian Kue yang Adil</h2><p>Kamu sudah menyelesaikan tantangan pertamamu!</p><p>Tapi, bisakah kamu merancang cara membagikan beberapa kue kepada banyak orang?</p><p>Di akhir petualangan, kamu akan membuat rancangan pembagian kue yang adil.</p><p class="lbl">Rancanganmu nanti berisi:</p><div class="chips">'+['🎂 Jumlah kue','👥 Jumlah orang','✏️ Gambar pembagian','🔢 Pecahan tiap orang','➕ Perhitungan','💬 Alasan adil'].map(function(t){return'<span class="chip">'+t+'</span>'}).join('')+'</div><p class="chip w">Proyek ini akan kamu kerjakan di tahap berikutnya.</p><div class="act"><button class="btn" data-a="done">Selesaikan Tahap Ini</button></div>',5)}
+
+/* 5. Hasil, poin, dan data */
+function stats(){var bs=[S.c1,S.c2].concat(Object.keys(S.q).map(function(k){return S.q[k]})),sum=function(f){return bs.reduce(function(a,b){return a+f(b)},0)},f=bs.filter(function(b){return b.first===true}).length;
+ return{n:bs.length,f:f,r:f/bs.length,tries:sum(function(b){return b.tries}),hints:sum(function(b){return b.hints}),err:bs.reduce(function(a,b){return a.concat(b.err)},[])}}
+function done(){var s=stats(),lv=s.r>=.8?'paham':s.r>=.5?'mulai_paham':'perlu_latihan',now=new Date().toISOString();
+ var r={schema:1,stageId:'02-kedatangan',missionId:'piknik-pecahan',participantCode:P.code,nickname:P.nickname,status:'completed',startedAt:new Date(S.t0).toISOString(),completedAt:now,seconds:Math.round((Date.now()-S.t0)/1000),points:S.pts,understanding:lv,firstTryCorrect:s.f,items:s.n,totalTries:s.tries,hintsUsed:s.hints,conceptErrors:s.err,detail:{c1:S.c1,c2:S.c2,quiz:S.q},practice:S.prac,sentToServer:false};
+ jset(KK,r);var q=jget(OB,[]);q.push({type:'stage.completed',at:now,missionId:r.missionId,payload:r});jset(OB,q);result(r)}
+var LV={paham:['🌟 Sudah paham','Kamu menjelaskan pembagian yang adil dengan sangat baik.'],mulai_paham:['👍 Mulai paham','Kamu sudah di jalur yang tepat. Sedikit latihan lagi akan membuatmu mantap.'],perlu_latihan:['🔁 Perlu latihan lagi','Tidak apa-apa. Ulangi petualangan ini untuk melihat potongan yang sama besar sekali lagi.']};
+var EL={potongan_tidak_sama:'membuat dua bagian sama besar',mengira_sama:'membedakan bagian besar dan kecil',jumlah_sama_ukuran_beda:'membuat empat bagian sama besar',salah_hitung_bagian:'menghitung jumlah bagian',ragu_sama_besar:'melihat ukuran setiap bagian',salah_makna_bagian:'arti 1 dari 4 bagian',salah_simbol_pecahan:'menulis simbol pecahan',membandingkan_pecahan:'membandingkan 1/2 dan 1/4',ragu_potongan_sama:'mengenali pembagian yang adil',hitung_potongan_bukan_ukuran:'melihat ukuran, bukan hanya jumlah potongan',tidak_melihat_ukuran:'membandingkan ukuran potongan'};
+var RES;
+function result(r){RES=r;if(!r.practice)r.practice={};var sent=!!r.practice.sent,u=[],m=Math.floor(r.seconds/60);r.conceptErrors.forEach(function(e){if(EL[e]&&u.indexOf(EL[e])<0)u.push(EL[e])});
+ show('<div class="center"><span class="tag">SELESAI</span><h2>Misi tahap ini selesai!</h2>'+av()+'<p style="margin:2px 0">'+esc(r.nickname)+' · '+esc(r.participantCode)+'</p><div class="pts">'+r.points+'</div><p>poin</p></div><div class="chips"><span class="chip">✅ Menyelesaikan permainan</span><span class="chip">🎯 Benar di percobaan pertama: '+r.firstTryCorrect+' dari '+r.items+'</span><span class="chip w">'+LV[r.understanding][0]+'</span></div><p>'+LV[r.understanding][1]+'</p>'+(u.length?'<p class="lbl">Yang masih perlu dilatih:</p><ul class="l">'+u.map(function(t){return'<li>'+t+'</li>'}).join('')+'</ul>':'')+''+(PURL?'<img class="prev" src="'+PURL+'" alt="Foto kue">':'')+'<p>Waktu: '+(m?m+' menit ':'')+(r.seconds%60)+' detik · Salah / mencoba lagi: '+(r.totalTries-r.items)+' kali · Petunjuk: '+r.hintsUsed+'</p>'+(sent?'<p class="fb ok">✅ Jawabanmu sudah dikirim ke WhatsApp. Hebat!</p>':'<p class="chip w"><b>Untuk orang tua/wali:</b> tekan tombol di bawah, pilih WhatsApp, lalu pilih kontak penyelenggara <b>'+WAV+'</b> dan tekan kirim di WhatsApp. Hasil dan foto baru sampai setelah tombol kirim di WhatsApp ditekan.</p><div class="act"><button class="btn" data-a="psh">Kirim Jawaban Selesai</button><button class="link" data-a="pwa">Tidak bisa melampirkan foto? Simpan foto dan buka WhatsApp</button></div><div class="fb q" id="cf" hidden><p>Sudah menekan tombol kirim di WhatsApp?</p><div class="act"><button class="btn" data-a="psent">Sudah terkirim</button><button class="link" data-a="pno">Belum</button></div></div>'),6)}
+
+var A={beat:function(){nm();bi++;intro()},c1:function(){nm();c1()},c1go:c1go,c1q:c1q,c1hint:c1hint,c2:c2,c2go:c2go,c2hint:c2hint,qa:qa,qn:function(){Q.next()},c3:c3,done:done,p4:p4,pform:pform,pp:pp,psh:psh,pwa:pwa,psent:psent,pno:function(){$('#cf').hidden=true},again:function(){try{st.removeItem(KK)}catch(e){}reset();bi=0;intro()}};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.v)});
+reset();var saved=jget(KK,null);if(saved&&saved.status==='completed')result(saved);else intro();
+})();
+</script>
+</body>
+</html>
